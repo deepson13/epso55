@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Database Management System: Concepts, Models, SQL, and more for Computer Science Grade XII.">
+    <meta property="og:title" content="Database Management System - Computer Science Grade XII">
+    <meta property="og:description" content="Database Management System: Concepts, Models, SQL, and more for Computer Science Grade XII.">
+    <meta property="og:type" content="website">
+    <title>Database Management System | Computer Science Grade XII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #38bdf8; /* teal-cyan accent */
+            --primary-dark: #0ea5e9;
+            --background: #181a20;
+            --surface: #23262f;
+            --text: #f3f4f6;
+            --nav-bg: #23262f;
+            --nav-link: #67e8f9;
+            --nav-link-active: #38bdf8;
+            --nav-link-hover: #164e63;
+            --footer-bg: #164e63;
+            --footer-text: #e0e7ef;
+        }
+        html {
+            box-sizing: border-box;
+        }
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: url('xx.jpg') no-repeat center center fixed;
+            background-size: cover;
+            opacity: 0.08;
+            z-index: -1;
+            filter: grayscale(0.5) brightness(0.4);
+        }
+        header {
+            background: transparent;
+            color: var(--primary);
+            padding: 48px 0 24px 0;
+            text-align: center;
+            font-family: 'Kaushan Script', cursive, 'Roboto', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 16px rgba(56,189,248,0.13);
+        }
+        .svg-title-anim {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 420px;
+            height: 80px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--nav-bg);
+            box-shadow: 0 2px 8px rgba(30,64,175,0.13);
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 0.5rem 0;
+        }
+        nav a {
+            color: var(--nav-link);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            transition: background 0.2s, color 0.2s;
+            position: relative;
+        }
+        nav a:hover, nav a:focus {
+            background: var(--nav-link-hover);
+            color: var(--nav-link-active);
+        }
+        nav a.active {
+            color: var(--nav-link-active);
+            font-weight: 700;
+            background: var(--nav-link-hover);
+        }
+        main {
+            flex: 1 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1rem 1rem 1rem;
+        }
+        section {
+            width: 100%;
+            max-width: 900px;
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(30,64,175,0.18);
+            padding: 2rem 2rem 1.5rem 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(1px);
+        }
+        h2, h3, h4 {
+            color: var(--primary-dark);
+        }
+        h2 {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        h3 {
+            margin-top: 2rem;
+        }
+        .image-container {
+            width: 100%;
+            text-align: center;
+            margin: 2rem 0 0 0;
+        }
+        .image-container img, section img {
+            width: 60%;
+            max-width: 480px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(30,64,175,0.20);
+            background: #111;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: #1e232b;
+            color: var(--text);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(30,64,175,0.10);
+        }
+        th, td {
+            padding: 0.7rem 1rem;
+            border: 1px solid #2d3748;
+            text-align: left;
+        }
+        th {
+            background: var(--primary-dark);
+            color: #fff;
+        }
+        pre, code {
+            background: #10141a;
+            color: #67e8f9;
+            border-radius: 6px;
+            padding: 0.5em 0.8em;
+            font-size: 1em;
+            font-family: 'Fira Mono', 'Consolas', monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+        pre {
+            margin: 1em 0;
+        }
+        ul, ol {
+            margin-left: 1.5em;
+        }
+        .qa-item, .sql-example, .definition {
+            margin-bottom: 2rem;
+        }
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            text-align: center;
+            padding: 1.5rem 0 1rem 0;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            margin-top: auto;
+        }
+        @media (max-width: 900px) {
+            section {
+                padding: 1.2rem 0.8rem 1rem 0.8rem;
+            }
+            .image-container img, section img {
+                width: 90%;
+            }
+        }
+        @media (max-width: 600px) {
+            header {
+                font-size: 1.2rem;
+                padding: 20px 0 10px 0;
+            }
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.5rem 0.2rem;
+            }
+            nav a {
+                width: 100%;
+                text-align: left;
+                font-size: 1rem;
+            }
+            section {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    Database Management System
+</header>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="content.html">Grid</a>
+    <a href="cprog.html">C Programming</a>
+</nav>
+<main>
+<!-- START MAIN CONTENT -->
+<section>
+   <h2>Data</h2>
+Data refers to raw, unprocessed facts and figures collected from various sources. These can be numbers, text, images, or sounds that by themselves hold no specific meaning until analyzed or interpreted. For example, a list of temperatures recorded every hour is data, but it doesn’t tell you much unless you analyze patterns or trends. Data is the foundational input for generating useful information. It can come in different forms such as quantitative (numeric) or qualitative (descriptive). Without proper organization and context, data remains useless. In today’s digital world, vast amounts of data are produced every second, from social media posts to sensor readings. Handling data effectively is crucial for businesses, researchers, and governments to make decisions. Hence, data must be collected accurately and stored properly to ensure its usefulness. Data is often seen as the raw material from which knowledge is derived.
+
+  <h2>Information</h2>
+  <p>
+    Information is processed, organized, and meaningful data that helps in decision-making and understanding. 
+    It provides value by reducing uncertainty and giving clarity about a particular situation or topic. 
+    Information can be in various forms such as text, numbers, images, or sounds. 
+    It is essential in all fields including science, business, and education. 
+    Good information must be accurate, timely, and relevant.
+  </p>
+
+  <h2>Features of Information</h2>
+  <p>
+    Information has several key features that make it useful. 
+    It should be accurate and reliable so that users can trust it. 
+    Timeliness is important, as outdated information may lead to wrong decisions. 
+    It must be relevant to the user's needs and complete enough for proper understanding. 
+    Lastly, information should be clear and easy to interpret.
+  </p>
+
+  <h2>Database and its Purpose</h2>
+  <p>
+    A database is an organized collection of data that can be easily accessed, managed, and updated. 
+    It stores information in a structured way to support efficient retrieval and manipulation. 
+    The main purpose of a database is to manage large amounts of data securely and accurately. 
+    Databases help in reducing data redundancy and ensuring data integrity. 
+    They are widely used in business, education, government, and many other fields.
+  </p>
+</section>
+<section>
+  <h2>Terminologies in Database: Table, Field, Record, Tuple, Object, Keys</h2>
+  <p>
+    In a database, a table is a structure that organizes data in rows and columns. 
+    A field represents a column, holding one type of data, like name or age. 
+    A record or tuple refers to a complete row in the table, representing one item or entity. 
+    An object may represent a real-world entity with both data and behavior in object-oriented databases. 
+    Keys are special fields that uniquely identify records and establish relationships between tables.
+  </p>
+
+  <h2>Data Dictionary</h2>
+  <p>
+    A data dictionary is a collection of metadata that describes the structure of the database. 
+    It contains information about tables, fields, data types, relationships, and constraints. 
+    The data dictionary helps in managing, controlling, and documenting the database system. 
+    It ensures consistency and integrity of data definitions across the database. 
+    It is mainly used by database administrators and designers for reference and maintenance.
+  </p>
+
+  <h2>Database Management System: Introduction</h2>
+  <p>
+    A Database Management System (DBMS) is software that allows users to define, create, maintain, and control access to a database. 
+    It provides an interface between the user and the database to manage data efficiently. 
+    DBMS ensures data security, integrity, and consistency. 
+    It handles storage, retrieval, and updating of data in an organized way. 
+    Examples include MySQL, Oracle, and Microsoft SQL Server.
+  </p>
+
+  <h2>Database Management System: Objectives</h2>
+  <p>
+    The main objectives of a DBMS are to store data securely and allow easy access to it when needed. 
+    It aims to minimize data redundancy and maintain data integrity. 
+    The system ensures data consistency during simultaneous access by multiple users. 
+    It also provides backup, recovery, and data sharing capabilities. 
+    Another goal is to provide flexible querying and reporting tools for users.
+  </p>
+
+  <h2>Database Management System: Advantages</h2>
+  <p>
+    A DBMS offers many advantages, such as reducing data redundancy through centralized control. 
+    It ensures data consistency and integrity across the organization. 
+    It provides secure access to data with user permissions and roles. 
+    Data can be shared among multiple users at the same time without conflict. 
+    The system also supports backup, recovery, and efficient data management.
+  </p>
+
+  <h2>Database Management System: Disadvantages</h2>
+  <p>
+    Despite its benefits, a DBMS has some disadvantages. 
+    The initial cost of hardware, software, and training can be high. 
+    It requires skilled staff to manage and maintain the system. 
+    A DBMS can be complex, making it difficult for beginners to use. 
+    In case of system failure, the entire database may become inaccessible until recovery.
+  </p>
+</section>
+<section>
+  <h2>Types of Database Model: Hierarchical</h2>
+  <p>
+    The hierarchical database model organizes data in a tree-like structure where each record has a single parent and can have many children. 
+    This model is simple and allows quick access to data along defined paths. 
+    It is suitable for applications with clear, one-to-many relationships. 
+    Navigation requires traversing the hierarchy from the root. 
+    Examples include early systems like IBM's Information Management System (IMS).
+  </p>
+
+  <h2>Types of Database Model: Network</h2>
+  <p>
+    The network model organizes data using records and links to represent relationships. 
+    It allows many-to-many relationships, meaning a record can have multiple parent and child records. 
+    Data is accessed through pointers, making navigation flexible but complex. 
+    It was designed to improve upon limitations of the hierarchical model. 
+    Examples include IDMS (Integrated Database Management System).
+  </p>
+
+  <h2>Types of Database Model: Relational</h2>
+  <p>
+    The relational database model represents data in tables (relations) with rows (records) and columns (fields). 
+    It uses keys to establish relationships between tables, ensuring data integrity. 
+    SQL is commonly used to query and manage relational databases. 
+    It is the most widely used model due to its simplicity and flexibility. 
+    Examples include MySQL, PostgreSQL, and Oracle Database.
+  </p>
+
+  <h2>Types of Database Model: Entity Relational</h2>
+  <p>
+    The entity-relationship (ER) model is used for designing and representing the logical structure of a database. 
+    It shows entities (objects) and their relationships using diagrams. 
+    ER models help in creating relational databases by providing a clear data blueprint. 
+    It supports understanding of how data is related before implementation. 
+    This model is widely used in database design and planning stages.
+  </p>
+</section>
+<section>
+  <h2>Integrity Constraints and Types: Domain</h2>
+  <p>
+    Domain integrity ensures that the values entered into a column fall within a defined set of valid data. 
+    It restricts the data type, format, or range of values that can be stored. 
+    For example, an age field might only allow numbers between 0 and 120. 
+    Domain constraints help maintain data accuracy and consistency. 
+    They prevent invalid data from being entered into the database.
+  </p>
+
+  <h2>Integrity Constraints and Types: Entity</h2>
+  <p>
+    Entity integrity ensures that each table has a primary key and that this key uniquely identifies every record. 
+    It requires that no part of the primary key can be null. 
+    This guarantees that every record is unique and identifiable. 
+    Entity integrity helps prevent duplicate or missing records. 
+    It is crucial for maintaining the uniqueness of data entries.
+  </p>
+
+  <h2>Integrity Constraints and Types: Referential</h2>
+  <p>
+    Referential integrity ensures that relationships between tables remain consistent. 
+    It requires that a foreign key value in one table must match a primary key value in another table. 
+    This prevents orphan records and maintains valid links between related data. 
+    Referential integrity is enforced using foreign key constraints. 
+    It ensures the correctness of relationships in the database.
+  </p>
+
+  <h2>Integrity Constraints and Types: Keys</h2>
+  <p>
+    Keys are constraints that help identify records and enforce relationships in a database. 
+    The primary key uniquely identifies each record in a table. 
+    Foreign keys link records between tables, ensuring referential integrity. 
+    Unique keys ensure that values in a column or set of columns are not duplicated. 
+    Keys are fundamental for data integrity and efficient querying.
+  </p>
+</section>
+<section>
+  <h2>Normalization: Introduction</h2>
+  <p>
+    Normalization is a process in database design used to organize data to reduce redundancy and improve data integrity. 
+    It involves dividing large tables into smaller, related tables and defining relationships between them. 
+    This process helps in ensuring consistency and efficient storage. 
+    Normalization is guided by a set of rules called normal forms. 
+    It plays a key role in creating well-structured relational databases.
+  </p>
+
+  <h2>Normalization: Normal Forms</h2>
+  <p>
+    Normal forms are standards that a database design follows to achieve normalization. 
+    Each normal form addresses specific types of redundancy and dependency issues. 
+    The most commonly applied normal forms are 1NF, 2NF, and 3NF. 
+    Higher normal forms exist but are less commonly used in practice. 
+    Moving from one normal form to the next improves the database structure further.
+  </p>
+
+  <h2>Normalization: 1NF, 2NF, 3NF</h2>
+  <p>
+    First Normal Form (1NF) ensures that the table has only atomic (indivisible) values and no repeating groups. 
+    Second Normal Form (2NF) removes partial dependency by ensuring non-key attributes are fully dependent on the whole primary key. 
+    Third Normal Form (3NF) eliminates transitive dependency, so non-key attributes depend only on the primary key. 
+    Each step helps make data more consistent and eliminates redundancy. 
+    These normal forms are widely used in relational database design.
+  </p>
+
+  <h2>Normalization: Advantages</h2>
+  <p>
+    Normalization reduces data redundancy and saves storage space. 
+    It improves data consistency by ensuring data is stored in one place. 
+    Changes or updates are easier and less error-prone in a normalized database. 
+    It enhances data integrity and reduces the risk of anomalies during insert, update, or delete operations. 
+    Normalization also makes databases easier to maintain over time.
+  </p>
+
+  <h2>Normalization: Disadvantages</h2>
+  <p>
+    While beneficial, normalization can lead to complex database designs. 
+    It may require more joins in queries, which can slow down performance. 
+    Highly normalized databases may be harder for beginners to understand. 
+    Retrieving data often requires combining multiple tables, increasing query complexity. 
+    In some cases, partial denormalization is used to balance performance and design.
+  </p>
+</section>
+<section>
+  <h2>Centralized and Distributed Database: Introduction</h2>
+  <p>
+    A centralized database is stored, maintained, and managed at a single location, usually on one server or mainframe. 
+    A distributed database, on the other hand, is spread across multiple locations, connected by a network, but functions as a single system. 
+    Both types aim to store and manage data effectively, but differ in structure and management. 
+    Centralized databases are simpler, while distributed ones offer greater flexibility. 
+    The choice depends on the organization’s needs for access, speed, and reliability.
+  </p>
+
+  <h2>Centralized and Distributed Database: Advantages</h2>
+  <p>
+    A centralized database offers easy data management, better security, and reduced data redundancy. 
+    It ensures data consistency since all data resides at one location. 
+    A distributed database provides faster local access to data and better fault tolerance. 
+    It offers scalability by allowing databases to grow across multiple locations. 
+    Distributed systems can continue working even if one site fails.
+  </p>
+
+  <h2>Centralized and Distributed Database: Disadvantages</h2>
+  <p>
+    Centralized databases can create bottlenecks and are vulnerable to system failures at the central location. 
+    They may have slower access times for distant users. 
+    Distributed databases are complex to design, implement, and maintain. 
+    They require careful management of data consistency across sites. 
+    Network issues can also affect the performance of distributed systems.
+  </p>
+
+  <h2>Centralized and Distributed Database: Comparison</h2>
+  <p>
+    Centralized databases store all data at a single site, making management and security simpler but risking a single point of failure. 
+    Distributed databases store data across multiple sites, improving reliability and local access but increasing complexity. 
+    Centralized systems are easier to back up and restore, while distributed systems require coordination among sites. 
+    Access speed for remote users is better in distributed databases. 
+    The choice depends on factors like organization size, access patterns, and fault tolerance needs.
+  </p>
+</section>
+<section>
+  <h2>Database Security: Introduction</h2>
+  <p>
+    Database security refers to the processes, tools, and controls used to protect databases from unauthorized access, misuse, or damage. 
+    It ensures that data is safe from threats while remaining available to authorized users. 
+    Database security is essential for maintaining data privacy, integrity, and availability. 
+    It covers physical security, user access controls, and protection from cyber-attacks. 
+    Strong database security is critical in today’s data-driven world.
+  </p>
+
+  <h2>Database Security: Challenges</h2>
+  <p>
+    Databases face many security challenges, including unauthorized access by hackers or insiders. 
+    Data breaches, malware attacks, and SQL injection are common threats. 
+    Managing user permissions and ensuring proper encryption can be complex. 
+    Distributed databases pose additional risks related to network security. 
+    Balancing strong security with performance and usability is also challenging.
+  </p>
+
+  <h2>Database Security: Security Measures</h2>
+  <p>
+    Database security measures include access controls to restrict data to authorized users. 
+    Encryption is used to protect data at rest and in transit. 
+    Regular backups help recover data after attacks or failures. 
+    Firewalls and intrusion detection systems guard against external threats. 
+    Periodic audits and updates ensure that the system remains secure over time.
+  </p>
+
+  <h2>Database Security: Roles of DBA</h2>
+  <p>
+    The Database Administrator (DBA) plays a key role in maintaining database security. 
+    A DBA sets up user roles and permissions to control access. 
+    They ensure that backups, updates, and patches are regularly applied. 
+    The DBA monitors activity for suspicious behavior and responds to security incidents. 
+    They also design and enforce security policies for the database system.
+  </p>
+</section>
+<section>
+  <h2>Practical Topics: DDL and DML Languages</h2>
+  <p>
+    DDL (Data Definition Language) is used to define and modify the structure of database objects such as tables, indexes, and schemas. 
+    Examples of DDL commands are CREATE, ALTER, and DROP. 
+    DML (Data Manipulation Language) deals with the manipulation of data stored in the database. 
+    Examples of DML commands are SELECT, INSERT, UPDATE, and DELETE. 
+    Together, DDL and DML help manage both the structure and the data of databases.
+  </p>
+
+  <h2>Practical Topics: SQL Data Types</h2>
+  <p>
+    SQL data types define the kind of data that can be stored in each column of a table. 
+    They ensure data integrity and efficient storage. 
+    Data types include character strings, numbers, binary data, and dates. 
+    Choosing the right data type is important for database performance and accuracy. 
+    Below are some commonly used SQL data types and their purposes.
+  </p>
+
+  <h2>CHAR</h2>
+  <p>
+    CHAR is a fixed-length string data type. 
+    It stores strings of a specified length, padding with spaces if needed. 
+    Suitable for storing codes or values with uniform length. 
+  </p>
+
+  <h2>VARCHAR</h2>
+  <p>
+    VARCHAR is a variable-length string data type. 
+    It only uses as much space as needed to store the actual characters. 
+    Ideal for storing names, addresses, or other variable-length text.
+  </p>
+
+  <h2>BINARY</h2>
+  <p>
+    BINARY stores fixed-length binary data. 
+    It is used for storing byte sequences of a set size, such as hashes. 
+  </p>
+
+  <h2>VARBINARY</h2>
+  <p>
+    VARBINARY stores variable-length binary data. 
+    Useful for storing files, images, or other binary objects.
+  </p>
+
+  <h2>TINYBLOB</h2>
+  <p>
+    TINYBLOB is a very small binary large object that can store up to 255 bytes of data. 
+    Often used for small files or binary flags.
+  </p>
+
+  <h2>TINYTEXT</h2>
+  <p>
+    TINYTEXT stores a small amount of text data, up to 255 characters. 
+    Suitable for short descriptions or notes.
+  </p>
+
+  <h2>TEXT</h2>
+  <p>
+    TEXT stores large amounts of text data, up to 65,535 characters. 
+    Commonly used for comments, articles, or large text blocks.
+  </p>
+
+  <h2>LONGTEXT</h2>
+  <p>
+    LONGTEXT stores extremely large text data, up to 4GB. 
+    Useful for storing long documents or content like logs.
+  </p>
+
+  <h2>ENUM</h2>
+  <p>
+    ENUM is a string object with a predefined set of allowed values. 
+    Useful for storing options like status ('active', 'inactive').
+  </p>
+
+  <h2>BIT</h2>
+  <p>
+    BIT stores bit-field values, typically used to represent boolean flags or bitmasks. 
+  </p>
+
+  <h2>TINYINT</h2>
+  <p>
+    TINYINT is a very small integer data type that stores values from -128 to 127 (signed) or 0 to 255 (unsigned). 
+  </p>
+
+  <h2>BOOLEAN</h2>
+  <p>
+    BOOLEAN is used to store TRUE or FALSE values. 
+    It is generally implemented as TINYINT (1 or 0).
+  </p>
+
+  <h2>INTEGER</h2>
+  <p>
+    INTEGER (or INT) stores whole numbers within a larger range. 
+    It is commonly used for IDs, counters, and numeric data without decimals.
+  </p>
+
+  <h2>FLOAT</h2>
+  <p>
+    FLOAT stores approximate numeric data with floating decimal points. 
+    It is useful for scientific calculations where precision can be flexible.
+  </p>
+
+  <h2>DOUBLE</h2>
+  <p>
+    DOUBLE stores double-precision floating-point numbers. 
+    Suitable for calculations that require more precision than FLOAT.
+  </p>
+
+  <h2>DECIMAL</h2>
+  <p>
+    DECIMAL stores exact numeric data with fixed decimal points. 
+    It is ideal for financial calculations where precision is critical.
+  </p>
+
+  <h2>DATE</h2>
+  <p>
+    DATE stores date values in the format YYYY-MM-DD. 
+    It is used to record calendar dates without time information.
+  </p>
+
+  <h2>DATETIME</h2>
+  <p>
+    DATETIME stores both date and time information in the format YYYY-MM-DD HH:MM:SS. 
+    It is used when both date and time need to be recorded.
+  </p>
+</section>
+
+<section id="dbms-qa">
+  <h2>DBMS Questions and Answers (2020–2024)</h2>
+
+  <div class="qa-item">
+    <h3>1. What is Database and DBMS? List out the advantages and disadvantages of DBMS.</h3>
+    <p><strong>Database:</strong> A database is an organized collection of related data.</p>
+    <p><strong>DBMS:</strong> Database Management System is software that manages and organizes databases.</p>
+    <p><strong>Advantages:</strong></p>
+    <ul>
+      <li>Reduces data redundancy</li>
+      <li>Improves data integrity and security</li>
+      <li>Supports multi-user environment</li>
+      <li>Data consistency is maintained</li>
+    </ul>
+    <p><strong>Disadvantages:</strong></p>
+    <ul>
+      <li>High cost of software and hardware</li>
+      <li>Complexity in handling</li>
+      <li>Requires technical staff</li>
+    </ul>
+  </div>
+
+  <div class="qa-item">
+    <h3>2. Differentiate between file processing system and DBMS. Give at least four points.</h3>
+    <table border="1">
+      <tr>
+        <th>File Processing System</th>
+        <th>DBMS</th>
+      </tr>
+      <tr>
+        <td>Data stored in separate files</td>
+        <td>Data stored in centralized databases</td>
+      </tr>
+      <tr>
+        <td>Redundancy is high</td>
+        <td>Redundancy is minimized</td>
+      </tr>
+      <tr>
+        <td>No security features</td>
+        <td>Provides data security and access control</td>
+      </tr>
+      <tr>
+        <td>Hard to manage relationships between data</td>
+        <td>Easily manages relationships using keys</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="qa-item">
+    <h3>3. Explain the different models of DBMS with advantages and disadvantages.</h3>
+    <ul>
+      <li><strong>Hierarchical Model:</strong> Data is organized in tree structure.</li>
+      <ul>
+        <li><strong>Advantage:</strong> Fast for large hierarchical data</li>
+        <li><strong>Disadvantage:</strong> Difficult to modify structure</li>
+      </ul>
+      <li><strong>Network Model:</strong> Uses graph structure to represent relationships.</li>
+      <ul>
+        <li><strong>Advantage:</strong> More flexible than hierarchical</li>
+        <li><strong>Disadvantage:</strong> Complex to manage</li>
+      </ul>
+      <li><strong>Relational Model:</strong> Data stored in tables.</li>
+      <ul>
+        <li><strong>Advantage:</strong> Easy to use, flexible</li>
+        <li><strong>Disadvantage:</strong> Slower for large, complex data</li>
+      </ul>
+    </ul>
+  </div>
+
+  <div class="qa-item">
+    <h3>4. What is a relational database? How is it different from other database models?</h3>
+    <p>A relational database stores data in tables (relations) where each row is a record and each column is a field.</p>
+    <p><strong>Difference:</strong> Unlike hierarchical and network models, relational databases use tables and allow easier querying using SQL.</p>
+  </div>
+
+  <div class="qa-item">
+    <h3>5. What is data redundancy? How does DBMS help in reducing it?</h3>
+    <p><strong>Data Redundancy:</strong> It means duplication of data.</p>
+    <p><strong>DBMS Reduces It By:</strong></p>
+    <ul>
+      <li>Storing data in centralized database</li>
+      <li>Eliminating duplication through normalization</li>
+      <li>Using primary keys and foreign keys to link data efficiently</li>
+    </ul>
+  </div>
+
+  <div class="qa-item">
+    <h3>6. Write differentiate between centralized and distributed database systems.</h3>
+    <table border="1">
+      <tr>
+        <th>Centralized Database</th>
+        <th>Distributed Database</th>
+      </tr>
+      <tr>
+        <td>Stored in a single location</td>
+        <td>Data is stored across multiple locations</td>
+      </tr>
+      <tr>
+        <td>Easier to manage</td>
+        <td>Harder to maintain synchronization</td>
+      </tr>
+      <tr>
+        <td>Faster access in same location</td>
+        <td>Faster for local users</td>
+      </tr>
+      <tr>
+        <td>High risk of data loss</td>
+        <td>Improved fault tolerance</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="qa-item">
+    <h3>7. Who is Database Administrator (DBA)? What are the major responsibilities of DBA?</h3>
+    <p><strong>DBA:</strong> A Database Administrator is responsible for managing and maintaining the database system.</p>
+    <p><strong>Responsibilities:</strong></p>
+    <ul>
+      <li>Database installation and configuration</li>
+      <li>Data security and user access control</li>
+      <li>Backup and recovery</li>
+      <li>Performance tuning</li>
+      <li>Monitoring and troubleshooting</li>
+    </ul>
+  </div>
+
+  <div class="qa-item">
+    <h3>8. Define normalization. Explain 1NF, 2NF and 3NF with suitable examples.</h3>
+    <p><strong>Normalization:</strong> It is the process of organizing data to reduce redundancy and improve data integrity.</p>
+    <ul>
+      <li><strong>1NF:</strong> Removes repeating groups. Each column holds atomic values.</li>
+      <li><strong>2NF:</strong> Removes partial dependency; all non-key attributes depend on the whole primary key.</li>
+      <li><strong>3NF:</strong> Removes transitive dependency; non-key attributes depend only on the primary key.</li>
+    </ul>
+  </div>
+
+  <div class="qa-item">
+    <h3>9. Explain the terms: primary key, foreign key, and candidate key with examples.</h3>
+    <ul>
+      <li><strong>Primary Key:</strong> Uniquely identifies each record. Example: StudentID in Student table.</li>
+      <li><strong>Foreign Key:</strong> Refers to primary key of another table. Example: CourseID in Enrollment table.</li>
+      <li><strong>Candidate Key:</strong> All possible keys that can uniquely identify a record. Example: Email, StudentID.</li>
+    </ul>
+  </div>
+
+  <div class="qa-item">
+    <h3>10. What is SQL? Explain its components and common functions.</h3>
+    <p><strong>SQL:</strong> Structured Query Language is used to interact with relational databases.</p>
+    <p><strong>Components:</strong></p>
+    <ul>
+      <li><strong>DDL (Data Definition Language):</strong> CREATE, ALTER, DROP</li>
+      <li><strong>DML (Data Manipulation Language):</strong> SELECT, INSERT, UPDATE, DELETE</li>
+      <li><strong>DCL (Data Control Language):</strong> GRANT, REVOKE</li>
+      <li><strong>TCL (Transaction Control Language):</strong> COMMIT, ROLLBACK</li>
+    </ul>
+    <p><strong>Common Functions:</strong> COUNT(), AVG(), MAX(), MIN(), SUM()</p>
+  </div>
+</section>
+<section class="sql-example">
+  <h3>a. Create a table named students with the fields: Id, Name, Class, and Marks.</h3>
+  <pre><code>
+CREATE TABLE students (
+  Id INT PRIMARY KEY,
+  Name VARCHAR(50),
+  Class VARCHAR(10),
+  Marks INT
+);
+  </code></pre>
+
+  <h4>Output:</h4>
+  <img src="1.jpg" alt="Create Table Output" height="300px">
+</section>
+
+<section class="sql-example">
+  <h3>b. Insert records into the students table with appropriate values.</h3>
+  <pre><code>
+INSERT INTO students (Id, Name, Class, Marks) VALUES
+(1, 'Anita', '12A', 78),
+(2, 'Ramesh', '12A', 67),
+(3, 'Sita', '12B', 72),
+(4, 'Hari', '12C', 80);
+  </code></pre>
+
+  <h4>Output:</h4>
+  <img src="2.jpg" alt="Insert Records Output" height="300px">
+</section>
+
+<section class="sql-example">
+  <h3>c. Display all records from the students table.</h3>
+  <pre><code>
+SELECT * FROM students;
+  </code></pre>
+
+  <h4>Output:</h4>
+  <img src="3.jpg" alt="Select All Output" height="300px">
+</section>
+
+<section class="sql-example">
+  <h3>d. Update the marks of a student whose name is 'Anita' to 85.</h3>
+  <pre><code>
+UPDATE students
+SET Marks = 85
+WHERE Name = 'Anita';
+  </code></pre>
+
+  <h4>Output:</h4>
+  <img src="4.jpg" alt="Update Marks Output" height="300px">
+</section>
+
+<section class="sql-example">
+  <h3>e. Delete the record of the student with id = 3.</h3>
+  <pre><code>
+DELETE FROM students
+WHERE Id = 3;
+  </code></pre>
+
+  <h4>Output:</h4>
+  <img src="5.jpg" alt="Delete Record Output" height="300px">
+</section>
+
+<section class="definition">
+  <h3>a. Data Dictionary</h3>
+  <p>A data dictionary is a centralized repository that contains information about the structure, definitions, and attributes of data elements in a database.</p>
+</section>
+
+<section class="definition">
+  <h3>b. Primary Key</h3>
+  <p>A primary key is a field or a combination of fields that uniquely identifies each record in a table.</p>
+</section>
+
+<section class="definition">
+  <h3>c. Relationship</h3>
+  <p>A relationship in a database defines how two or more tables are connected using keys.</p>
+</section>
+
+<section class="definition">
+  <h3>d. Data Manipulation Language (DML)</h3>
+  <p>DML is a subset of SQL used to insert, update, delete, and retrieve data from a database. Example: SELECT, INSERT.</p>
+</section>
+
+<section class="definition">
+  <h3>e. Structured Query Language (SQL)</h3>
+  <p>SQL is a standard language used to interact with relational databases for defining, manipulating, and querying data.</p>
+</section>
+
+<section class="definition">
+  <h3>f. Data Integrity</h3>
+  <p>Data integrity refers to the accuracy, consistency, and reliability of data stored in a database.</p>
+</section>
+
+<section class="definition">
+  <h3>g. Data Definition Language (DDL)</h3>
+  <p>DDL is a subset of SQL used to define and modify database structures. Example: CREATE, ALTER, DROP.</p>
+</section>
+
+<section class="definition">
+  <h3>h. Data Security</h3>
+  <p>Data security involves protecting data from unauthorized access, corruption, or theft.</p>
+</section>
+
+<section class="definition">
+  <h3>i. Database System</h3>
+  <p>A database system consists of the database itself, the DBMS software, and the applications that interact with the database.</p>
+</section>
+
+<section class="database-topic">
+  <h2>10. Database Concepts</h2>
+
+  <section>
+    <h3>Data, Information, Features of Information</h3>
+    <ul>
+      <li><strong>Data:</strong> Raw facts and figures.</li>
+      <li><strong>Information:</strong> Processed data that is meaningful.</li>
+      <li><strong>Features of Information:</strong> Accuracy, timeliness, relevance, completeness.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Database and its Purpose</h3>
+    <p>A database is a collection of organized data. Purpose: Efficient storage, retrieval, and management of data.</p>
+  </section>
+
+  <section>
+    <h3>Terminologies in Database</h3>
+    <ul>
+      <li>Table: Collection of rows and columns.</li>
+      <li>Field: Column in a table.</li>
+      <li>Record: Row in a table.</li>
+      <li>Tuple: Another term for record.</li>
+      <li>Object: Data item with attributes.</li>
+      <li>Keys: Unique identifiers (Primary, Foreign).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Data Types</h3>
+    <p>Defines the type of data that can be stored (int, char, varchar, date, float, etc.).</p>
+  </section>
+
+  <section>
+    <h3>Data Dictionary</h3>
+    <p>Repository of metadata that describes database structure, relationships, and constraints.</p>
+  </section>
+
+  <section>
+    <h3>Database Management System (DBMS)</h3>
+    <ul>
+      <li><strong>Introduction:</strong> Software to manage databases efficiently.</li>
+      <li><strong>Objectives:</strong> Data integrity, security, efficient access.</li>
+      <li><strong>Advantages:</strong> Reduced redundancy, centralized control.</li>
+      <li><strong>Disadvantages:</strong> Cost, complexity, performance overhead.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Types of Database Models</h3>
+    <ul>
+      <li>Hierarchical</li>
+      <li>Network</li>
+      <li>Relational</li>
+      <li>Entity-Relational (ER Model)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Integrity Constraints and Types</h3>
+    <ul>
+      <li>Domain: Valid range of values.</li>
+      <li>Entity: Each entity must be unique.</li>
+      <li>Referential: Foreign keys must match primary keys.</li>
+      <li>Keys: Primary and unique keys enforce uniqueness.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Normalization</h3>
+    <ul>
+      <li>Introduction: Process of organizing data to reduce redundancy.</li>
+      <li>Normal Forms: 1NF, 2NF, 3NF</li>
+      <li>Advantages: Data consistency, easier maintenance.</li>
+      <li>Disadvantages: Complex queries, multiple tables.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Centralized and Distributed Database</h3>
+    <ul>
+      <li>Introduction: Centralized stores at one location, distributed across multiple sites.</li>
+      <li>Advantages: Distributed provides redundancy and local access speed.</li>
+      <li>Disadvantages: Complexity, network dependency.</li>
+      <li>Comparison:</li>
+      <pre><code>Centralized: Single site
+Distributed: Multiple sites connected via network</code></pre>
+    </ul>
+      </section>
+
+  <section>
+    <h3>Database Security</h3>
+    <ul>
+      <li>Introduction: Protecting database from unauthorized access.</li>
+      <li>Challenges: Hackers, data corruption, access control.</li>
+      <li>Security Measures: Authentication, encryption, user roles.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>DBA and Roles of DBA</h3>
+    <p>Database Administrator (DBA) manages database design, security, backup, and maintenance.</p>
+  </section>
+
+  <section>
+    <h3>ER Diagrams</h3>
+    <p>Visual representation of entities, attributes, relationships.</p>
+    <ul>
+      <li>Entity: Rectangle</li>
+      <li>Attributes: Ellipse</li>
+      <li>Relationships: Diamond</li>
+      <li>Cardinality and Degree: One-to-one, One-to-many, Many-to-many</li>
+    </ul>
+
+  </section>
+
+  <section>
+    <h3>SQL (DDL and DML)</h3>
+    <ul>
+      <li>Data Constraints: Not Null, Unique, Primary Key, Auto Increment</li>
+      <li>Operators: AND, OR, NOT</li>
+      <li>Where Clause, Order By</li>
+    </ul>
+
+    <h4>SQL JOIN Example</h4>
+    <pre><code>-- Inner Join
+SELECT c.customer_name, o.order_id
+FROM customers c
+INNER JOIN orders o ON c.customer_id = o.customer_id;
+
+-- Left Join
+SELECT c.customer_name, o.order_id
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id;
+
+-- Right Join
+SELECT c.customer_name, o.order_id
+FROM customers c
+RIGHT JOIN orders o ON c.customer_id = o.customer_id;
+
+-- Full Join
+SELECT c.customer_name, o.order_id
+FROM customers c
+FULL OUTER JOIN orders o ON c.customer_id = o.customer_id;</code></pre>
+      </section>
+</section>
+
+
+</main>
+<footer>
+    &copy; 2023 Computer Science Curriculum. All rights reserved.
+</footer>
+<script>
+// Highlight active nav link
+const navLinks = document.querySelectorAll('nav a');
+navLinks.forEach(link => {
+    if (window.location.pathname.endsWith(link.getAttribute('href'))) {
+        link.classList.add('active');
+    }
+});
+</script>
+</body>
+</html>

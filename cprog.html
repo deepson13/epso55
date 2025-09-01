@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="C Programming: Functions, Storage Classes, Recursion, and more for Computer Science Grade XII.">
+    <meta property="og:title" content="C Programming - Computer Science Grade XII">
+    <meta property="og:description" content="C Programming: Functions, Storage Classes, Recursion, and more for Computer Science Grade XII.">
+    <meta property="og:type" content="website">
+    <title>C Programming | Computer Science Grade XII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #38bdf8; /* teal-cyan accent */
+            --primary-dark: #0ea5e9;
+            --background: #181a20;
+            --surface: #23262f;
+            --text: #f3f4f6;
+            --nav-bg: #23262f;
+            --nav-link: #67e8f9;
+            --nav-link-active: #38bdf8;
+            --nav-link-hover: #164e63;
+            --footer-bg: #164e63;
+            --footer-text: #e0e7ef;
+        }
+        html {
+            box-sizing: border-box;
+        }
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: url('xx.jpg') no-repeat center center fixed;
+            background-size: cover;
+            opacity: 0.08;
+            z-index: -1;
+            filter: grayscale(0.5) brightness(0.4);
+        }
+        header {
+            background: transparent;
+            color: var(--primary);
+            padding: 48px 0 24px 0;
+            text-align: center;
+            font-family: 'Kaushan Script', cursive, 'Roboto', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 16px rgba(56,189,248,0.13);
+        }
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--nav-bg);
+            box-shadow: 0 2px 8px rgba(30,64,175,0.13);
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 0.5rem 0;
+        }
+        nav a {
+            color: var(--nav-link);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            transition: background 0.2s, color 0.2s;
+            position: relative;
+        }
+        nav a:hover, nav a:focus {
+            background: var(--nav-link-hover);
+            color: var(--nav-link-active);
+        }
+        nav a.active {
+            color: var(--nav-link-active);
+            font-weight: 700;
+            background: var(--nav-link-hover);
+        }
+        main {
+            flex: 1 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1rem 1rem 1rem;
+        }
+        section {
+            width: 100%;
+            max-width: 900px;
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(30,64,175,0.18);
+            padding: 2rem 2rem 1.5rem 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(1px);
+        }
+        h2, h3, h4 {
+            color: var(--primary-dark);
+        }
+        h2 {
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        h3 {
+            margin-top: 2rem;
+        }
+        .image-container {
+            width: 100%;
+            text-align: center;
+            margin: 2rem 0 0 0;
+        }
+        .image-container img, section img {
+            width: 60%;
+            max-width: 480px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(30,64,175,0.20);
+            background: #111;
+        }
+        pre, code {
+            background: #10141a;
+            color: #67e8f9;
+            border-radius: 6px;
+            padding: 0.5em 0.8em;
+            font-size: 1em;
+            font-family: 'Fira Mono', 'Consolas', monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+        pre {
+            margin: 1em 0;
+        }
+        ul, ol {
+            margin-left: 1.5em;
+        }
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            text-align: center;
+            padding: 1.5rem 0 1rem 0;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            margin-top: auto;
+        }
+        @media (max-width: 900px) {
+            section {
+                padding: 1.2rem 0.8rem 1rem 0.8rem;
+            }
+            .image-container img, section img {
+                width: 90%;
+            }
+        }
+        @media (max-width: 600px) {
+            header {
+                font-size: 1.2rem;
+                padding: 20px 0 10px 0;
+            }
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.5rem 0.2rem;
+            }
+            nav a {
+                width: 100%;
+                text-align: left;
+                font-size: 1rem;
+            }
+            section {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    C Programming
+</header>
+<nav>
+    <a href="index.html">Home</a>
+    <a href="database.html">Database</a>
+    <a href="cprog.html">C Programming</a>
+</nav>
+<main>
+<section class="c-function">
+  <h2>Unit 2 – C Programming</h2>
+  <h3>1. Working with a Function</h3>
+
+  <section>
+    <h4>a. Define Function</h4>
+    <p>A function in C is a block of code that performs a specific task and can be called multiple times in a program. It helps in modular programming.</p>
+  </section>
+
+  <section>
+    <h4>b. Syntax of Functions</h4>
+    <pre><code>
+return_type function_name(parameter_list) {
+    // body of the function
+}
+    </code></pre>
+  </section>
+
+  <section>
+    <h4>c. Types of Functions</h4>
+    <ul>
+      <li><strong>Library Functions:</strong> Predefined functions provided by C (e.g., printf, scanf, strlen).</li>
+      <li><strong>User Defined Functions:</strong> Functions created by the user to perform specific tasks.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h4>d. Components of a Function</h4>
+
+    <ul>
+      <li><strong>i. Function Prototype:</strong> Declaration of the function before its actual use.
+        <pre><code>int add(int, int);</code></pre>
+      </li>
+
+      <li><strong>ii. Function Call:</strong> Invoking the function in the main code.
+        <pre><code>add(5, 10);</code></pre>
+      </li>
+
+      <li><strong>iii. Function Definition:</strong> Actual body of the function with logic.
+        <pre><code>
+int add(int a, int b) {
+    return a + b;
+}
+        </code></pre>
+      </li>
+
+      <li><strong>iv. Return Type:</strong> Specifies the data type of the value returned by the function.
+        <p>Example: <code>int</code>, <code>void</code>, <code>float</code></p>
+      </li>
+    </ul>
+  </section>
+</section>
+<section class="c-functions">
+  <h2>2. Categories of Functions with Examples (C Language)</h2>
+
+  <section>
+    <h3>i. Function with return type but no arguments</h3>
+    <p>This function returns a value but takes no arguments.</p>
+    <pre><code>#include <stdio.h>
+
+int giveValue() {
+    int x = 10;
+    return x;
+}
+
+int main() {
+    int y = giveValue();
+    printf("%d", y);
+    return 0;
+}
+    </code></pre>
+    <h4>Output:</h4>
+    <img src="a.jpg" alt="Output of function with return type no arguments" height="300px">
+  </section>
+
+  <section>
+    <h3>ii. Function with return type with arguments</h3>
+    <p>This function takes arguments and returns a value.</p>
+    <pre><code>#include <stdio.h>
+
+int add(int a, int b) {
+    int c = a + b;
+    return c;
+}
+
+int main() {
+    int d = add(5, 6);
+    printf("%d", d);
+    return 0;
+}
+    </code></pre>
+    <h4>Output:</h4>
+    <img src="b.jpg" alt="Output of function with return type with arguments" height="300px">
+  </section>
+
+  <section>
+    <h3>iii. Function with no return type with no arguments</h3>
+    <p>This function takes no arguments and returns nothing.</p>
+    <pre><code>#include <stdio.h>
+
+void display() {
+    int e = 20;
+    printf("%d", e);
+}
+
+int main() {
+    display();
+    return 0;
+}
+    </code></pre>
+    <h4>Output:</h4>
+    <img src="c.jpg" alt="Output of function with no return type no arguments" height="300px">
+  </section>
+
+  <section>
+    <h3>iv. Function with no return type with arguments</h3>
+    <p>This function takes arguments and returns nothing.</p>
+    <pre><code>#include <stdio.h>
+
+void printSum(int f, int g) {
+    int h = f + g;
+    printf("%d", h);
+}
+
+int main() {
+    printSum(7, 8);
+    return 0;
+}
+    </code></pre>
+    <h4>Output:</h4>
+    <img src="d.jpg" alt="Output of function with no return type with arguments" height="300px">
+  </section>
+</section>
+<section class="storage-classes">
+  <h2>3. Storage Classes</h2>
+
+  <section>
+    <h3>i. Automatic Storage Class</h3>
+    <p>Variables declared inside a function by default are automatic and stored in stack.</p>
+    <pre><code>#include <stdio.h>
+
+void func() {
+    auto int x = 5;
+    printf("%d", x);
+}
+
+int main() {
+    func();
+    return 0;
+}
+    </code></pre>
+    <h4>Output:</h4>
+    <img src="i.jpg" alt="Automatic Storage Class Output" height="300px">
+  </section>
+
+  <section>
+    <h3>ii. External Storage Class</h3>
+    <p>External variables are declared outside functions and accessible globally.</p>
+    <pre><code>#include <stdio.h>
+
+int x = 10;
+
+void func() {
+    printf("%d", x);
+}
+
+int main() {
+    func();
+    return 0;
+}
+    </code></pre>
+    <h4>Output:</h4>
+    <img src="ii.jpg" alt="External Storage Class Output" height="300px">
+  </section>
+
+  <section>
+    <h3>iii. Register Storage Class</h3>
+    <p>Register variables are stored in CPU registers for faster access.</p>
+    <pre><code>#include <stdio.h>
+
+void func() {
+    register int x = 20;
+    printf("%d", x);
+}
+
+int main() {
+    func();
+    return 0;
+}
+    </code></pre>
+    <h4>Output:</h4>
+    <img src="iii.jpg" alt="Register Storage Class Output" height="300px">
+  </section>
+
+  <section>
+    <h3>iv. Static Storage Class</h3>
+    <p>Static variables retain their value between function calls.</p>
+    <pre><code>#include <stdio.h>
+
+void func() {
+    static int count = 0;
+    count++;
+    printf("%d ", count);
+}
+
+int main() {
+    func();
+    func();
+    func();
+    return 0;
+}
+    </code></pre>
+    <h4>Output:</h4>
+    <img src="iv.jpg" alt="Static Storage Class Output" height="300px">
+  </section>
+</section>
+
+<section class="recursive-function">
+  <h2>4. Recursive Function</h2>
+  <p>A recursive function calls itself to solve a problem.</p>
+  <p><strong>Syntax:</strong></p>
+  <pre><code>
+return_type function_name(parameters) {
+    if (base_condition)
+        return value;
+    else
+        return function_name(smaller_problem);
+}
+  </code></pre>
+  <p><strong>Example: Factorial using recursion</strong></p>
+  <pre><code>#include <stdio.h>
+
+int factorial(int n) {
+    if (n == 0)
+        return 1;
+    else
+        return n * factorial(n - 1);
+}
+
+int main() {
+    int result = factorial(5);
+    printf("%d", result);
+    return 0;
+}
+  </code></pre>
+  <h4>Output:</h4>
+  <img src="v.jpg" alt="Recursive Function Output" height="300px">
+</section>
+
+<section class="array-to-function">
+  <h2>5. Passing Array to a Function</h2>
+  <p>Arrays can be passed to functions as pointers.</p>
+  <pre><code>#include <stdio.h>
+
+void printArray(int arr[], int size) {
+    int i;
+    for (i = 0; i < size; i++) {
+        printf("%d ", arr[i]);
+    }
+}
+
+int main() {
+    int numbers[] = {1, 2, 3, 4, 5};
+    printArray(numbers, 5);
+    return 0;
+}
+  </code></pre>
+  <h4>Output:</h4>
+  <img src="vi.jpg" alt="Passing Array to Function Output" height="300px">
+</section>
+<section class="functions-topic">
+  <h2>6. Functions (Extended Topics)</h2>
+
+  <section>
+    <h3>Introduction and Syntax</h3>
+    <p>Functions in C are blocks of code that perform a specific task. They help modular programming.</p>
+  </section>
+
+  <section>
+    <h3>Purpose and Advantages</h3>
+    <ul>
+      <li>Code reusability</li>
+      <li>Improves readability and debugging</li>
+      <li>Reduces code duplication</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Components of a Function</h3>
+    <ul>
+      <li>Prototype</li>
+      <li>Function Definition</li>
+      <li>Function Call</li>
+      <li>Return Statement</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Types of Functions</h3>
+    <ul>
+      <li>Library Functions</li>
+      <li>User Defined Functions</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Passing Arguments</h3>
+    <ul>
+      <li>Call by Value</li>
+      <li>Call by Reference</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Variable and Scope</h3>
+    <ul>
+      <li>Local Variables</li>
+      <li>Global Variables</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Storage Classes</h3>
+    <ul>
+      <li>Automatic</li>
+      <li>External</li>
+      <li>Static</li>
+      <li>Register</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Function with Array Example</h3>
+    <pre><code>#include &lt;stdio.h&gt;
+
+void printArray(int arr[], int size) {
+    int i;
+    for(i = 0; i &lt; size; i++) {
+        printf("%d ", arr[i]);
+    }
+}
+
+int main() {
+    int numbers[] = {10, 20, 30, 40, 50};
+    printArray(numbers, 5);
+    return 0;
+}
+    </code></pre>
+    <h4>Output:</h4>
+    <img src="vii.jpg" alt="Function with Array Output" height="300px">
+  </section>
+
+  <section>
+    <h3>Recursive Function</h3>
+    <p>A function calling itself to solve a problem.</p>
+    <pre><code>#include &lt;stdio.h&gt;
+
+int factorial(int n) {
+    if (n == 0)
+        return 1;
+    else
+        return n * factorial(n - 1);
+}
+
+int main() {
+    printf("%d", factorial(5));
+    return 0;
+}
+    </code></pre>
+    <h4>Output:</h4>
+    <img src="viii.jpg" alt="Recursive Function Output" height="300px">
+  </section>
+
+  <section>
+    <h3>Advantages</h3>
+    <ul>
+      <li>Reduces code duplication</li>
+      <li>Makes programs modular</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>Disadvantages</h3>
+    <ul>
+      <li>Recursive functions may consume more memory</li>
+    </ul>
+  </section>
+</section>
+
+<section class="structure-union">
+  <h2>7. Structure and Union</h2>
+
+  <section>
+    <h3>Structure</h3>
+    <p>Structure is a user-defined data type in C that groups different data types.</p>
+    <pre><code>struct Person {
+    char name[20];
+    int age;
+};</code></pre>
+
+    <h4>Accessing Members</h4>
+    <pre><code>struct Person p1;
+strcpy(p1.name, "John");
+p1.age = 25;</code></pre>
+
+    <h4>Nested Structure</h4>
+    <pre><code>struct Date {
+    int day, month, year;
+};
+
+struct Person {
+    char name[20];
+    struct Date dob;
+};</code></pre>
+
+    <h4>Array of Structures</h4>
+    <pre><code>struct Person people[3];</code></pre>
+
+    <h4>Passing Structure to Function</h4>
+    <pre><code>void printPerson(struct Person p) {
+    printf("%s, %d", p.name, p.age);
+}</code></pre>
+  </section>
+
+  <section>
+    <h3>Union</h3>
+    <p>Union stores different data types in the same memory location.</p>
+    <pre><code>union Data {
+    int i;
+    float f;
+    char str[20];
+};</code></pre>
+    <h4>Comparison Structure vs Union</h4>
+    <ul>
+      <li>Structure allocates memory for all members; Union allocates memory for largest member only.</li>
+    </ul>
+  </section>
+</section>
+
+<section class="pointers">
+  <h2>8. Pointers</h2>
+
+  <section>
+    <h3>Introduction and Syntax</h3>
+    <p>Pointers store the address of variables.</p>
+    <pre><code>int x = 10;
+int *ptr = &x;</code></pre>
+
+    <h4>Pointer and Function Example</h4>
+    <pre><code>void increment(int *p) {
+    (*p)++;
+}
+
+int main() {
+    int a = 5;
+    increment(&a);
+    printf("%d", a);
+    return 0;
+}</code></pre>
+
+    <h4>Call by Reference Example</h4>
+    <pre><code>void swap(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main() {
+    int x = 3, y = 7;
+    swap(&x, &y);
+    printf("%d %d", x, y);
+    return 0;
+}</code></pre>
+
+    <h4>Pointer with Arrays</h4>
+    <pre><code>int arr[] = {1,2,3};
+int *p = arr;</code></pre>
+  </section>
+
+  <section>
+    <h3>Advantages and Disadvantages</h3>
+    <ul>
+      <li>Efficient memory usage</li>
+      <li>Powerful for dynamic memory allocation</li>
+      <li>Misuse can lead to errors and crashes</li>
+    </ul>
+  </section>
+</section>
+
+<section class="file-handling">
+  <h2>9. File Handling in C</h2>
+
+  <section>
+    <h3>Concept of Data File</h3>
+    <p>Files store data permanently on disk.</p>
+  </section>
+
+  <section>
+    <h3>File Handling Functions</h3>
+    <ul>
+      <li><code>fopen()</code>, <code>fclose()</code></li>
+      <li><code>getc()</code>, <code>putc()</code></li>
+      <li><code>fprintf()</code>, <code>fscanf()</code></li>
+      <li><code>getw()</code>, <code>putw()</code></li>
+      <li><code>fgets()</code>, <code>fputs()</code></li>
+      <li><code>fread()</code>, <code>fwrite()</code></li>
+      <li><code>remove()</code>, <code>rename()</code></li>
+    </ul>
+
+    <h4>Random Access Functions</h4>
+    <ul>
+      <li><code>fseek()</code>, <code>rewind()</code>, <code>ftell()</code></li>
+    </ul>
+
+    <h4>File Opening Modes</h4>
+    <ul>
+      <li>Read: r, r+</li>
+      <li>Write: w, w+</li>
+      <li>Append: a, a+</li>
+    </ul>
+
+    <h4>Steps to Work with File</h4>
+    <ol>
+      <li>Define File Pointer</li>
+      <li>Open File with Required Mode</li>
+      <li>Read, Write, Append Operations</li>
+      <li>Close the File</li>
+    </ol>
+  </section>
+
+  <section>
+    <h3>Typedef Keyword in C</h3>
+    <p><code>typedef</code> allows creating an alias for a data type.</p>
+    <pre><code>typedef unsigned int uint;
+uint x = 10;</code></pre>
+  </section>
+</section>
+
+</main>
+<footer>
+    &copy; 2023 Computer Science Curriculum. All rights reserved.
+</footer>
+<script>
+// Highlight active nav link
+const navLinks = document.querySelectorAll('nav a');
+navLinks.forEach(link => {
+    if (window.location.pathname.endsWith(link.getAttribute('href'))) {
+        link.classList.add('active');
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Computer Science Curriculum for Grade XII. Explore topics like Database Management, C Programming, and more.">
+    <meta property="og:title" content="Computer Science for Grade XII">
+    <meta property="og:description" content="Professional Computer Science Curriculum for Grade XII. Explore topics like Database Management, C Programming, and more.">
+    <meta property="og:type" content="website">
+    <title>Computer Science for Grade XII</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Kaushan+Script&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #38bdf8; /* teal-cyan accent */
+            --primary-dark: #0ea5e9;
+            --background: #181a20;
+            --surface: #23262f;
+            --text: #f3f4f6;
+            --nav-bg: #23262f;
+            --nav-link: #67e8f9;
+            --nav-link-active: #38bdf8;
+            --nav-link-hover: #164e63;
+            --footer-bg: #164e63;
+            --footer-text: #e0e7ef;
+        }
+        html {
+            box-sizing: border-box;
+        }
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: url('xx.jpg') no-repeat center center fixed;
+            background-size: cover;
+            opacity: 0.08;
+            z-index: -1;
+            filter: grayscale(0.5) brightness(0.4);
+        }
+        header {
+            background: transparent;
+            color: var(--primary);
+            padding: 48px 0 24px 0;
+            text-align: center;
+            font-family: 'Kaushan Script', cursive, 'Roboto', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 16px rgba(56,189,248,0.13);
+        }
+        .svg-title-anim { display: none; }
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(35,38,47,0.72);
+            box-shadow: 0 4px 24px 0 rgba(56,189,248,0.10), 0 1.5px 8px 0 rgba(14,165,233,0.10);
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            padding: 0.7rem 2.5vw;
+            border-radius: 1.5rem;
+            margin: 1.2rem auto 2.2rem auto;
+            max-width: 900px;
+            backdrop-filter: blur(12px) saturate(1.2);
+            border: 1.5px solid rgba(56,189,248,0.13);
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        nav a {
+            color: var(--nav-link);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.13rem;
+            padding: 0.6rem 1.5rem 0.6rem 1.5rem;
+            border-radius: 8px;
+            position: relative;
+            letter-spacing: 0.02em;
+            transition: color 0.18s, background 0.18s;
+            overflow: hidden;
+        }
+        nav a::after {
+            content: '';
+            display: block;
+            position: absolute;
+            left: 20%;
+            right: 20%;
+            bottom: 8px;
+            height: 3px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 100%);
+            opacity: 0;
+            transform: scaleX(0.5);
+            transition: opacity 0.22s, transform 0.22s;
+        }
+        nav a:hover::after, nav a:focus::after, nav a.active::after {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+        nav a:hover, nav a:focus {
+            color: #fff;
+            background: rgba(56,189,248,0.10);
+        }
+        nav a.active {
+            color: var(--nav-link-active);
+            font-weight: 700;
+            background: rgba(56,189,248,0.13);
+        }
+        main {
+            flex: 1 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2rem 1rem 1rem 1rem;
+        }
+        section {
+            width: 100%;
+            max-width: 700px;
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(30,64,175,0.18);
+            padding: 2rem 2rem 1.5rem 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(1px);
+        }
+        h2 {
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .image-container {
+            width: 100%;
+            text-align: center;
+            margin: 2rem 0 0 0;
+        }
+        .image-container img {
+            width: 60%;
+            max-width: 480px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(30,64,175,0.20);
+        }
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            text-align: center;
+            padding: 1.5rem 0 1rem 0;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            margin-top: auto;
+        }
+        @media (max-width: 900px) {
+            nav {
+                max-width: 98vw;
+                margin: 1rem 1vw 1.5rem 1vw;
+                border-radius: 1.1rem;
+                padding: 0.5rem 1vw;
+            }
+            section {
+                padding: 1.2rem 0.8rem 1rem 0.8rem;
+            }
+            .image-container img, section img {
+                width: 90%;
+            }
+        }
+        @media (max-width: 600px) {
+            header {
+                font-size: 1.2rem;
+                padding: 20px 0 10px 0;
+            }
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.5rem 0.2rem;
+                max-width: 99vw;
+                margin: 0.5rem 0.5vw 1rem 0.5vw;
+                border-radius: 0.7rem;
+            }
+            nav a {
+                width: 100%;
+                text-align: left;
+                font-size: 1rem;
+                padding: 0.6rem 0.7rem;
+            }
+            section {
+                margin-bottom: 1rem;
+            }
+            table, th, td {
+                font-size: 0.92em;
+            }
+        }
+        .animated-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(270deg, #38bdf8, #0ea5e9, #181a20, #38bdf8);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease-in-out infinite;
+            opacity: 0.45;
+            filter: blur(2px) brightness(0.9);
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    Computer Science Curriculum for Grade XII
+</header>
+<nav>
+    <a href="database.html">Database Management System</a>
+    <a href="cprog.html">C Programming</a>
+</nav>
+<main>
+    <section>
+        <h2>Welcome to the Computer Science Curriculum for Grade XII!</h2>
+        <p>This website covers key topics in computer science designed for Grade XII students. Explore the curriculum breakdown and navigate to detailed topics using the links above.</p>
+        <div style="margin-top:2.5rem">
+            <h3 style="color:var(--primary-dark);margin-bottom:1rem;">Content-wise Marks and Working Hours</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>S.N.</th>
+                        <th>Topic</th>
+                        <th>Content wise marks</th>
+                        <th>Working hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Database management system</td>
+                        <td>8</td>
+                        <td>12</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Data communication and networking</td>
+                        <td>9</td>
+                        <td>15</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Web Tech – II</td>
+                        <td>8</td>
+                        <td>12</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>C Programming II</td>
+                        <td>8</td>
+                        <td>12</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Object oriented programming</td>
+                        <td>6</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Software development life cycle</td>
+                        <td>6</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Recent Trends in technology</td>
+                        <td>5</td>
+                        <td>9</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2">Total</td>
+                        <td>50</td>
+                        <td>80</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </section>
+    <div class="animated-gradient"></div>
+</main>
+<footer>
+    &copy; 2023 Computer Science Curriculum. All rights reserved.
+</footer>
+<script>
+// Highlight active nav link
+const navLinks = document.querySelectorAll('nav a');
+navLinks.forEach(link => {
+    if (window.location.pathname.endsWith(link.getAttribute('href'))) {
+        link.classList.add('active');
+    }
+});
+</script>
+</body>
+</html>
